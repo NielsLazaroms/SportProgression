@@ -64,10 +64,6 @@ public class RestOverReceiver extends BroadcastReceiver {
                         .setCustomContentView(view)
                         .setCustomBigContentView(view)
                         .setWhen(System.currentTimeMillis())
-                        // Stop the header countdown; it would count up from zero.
-                        .setUsesChronometer(false)
-                        .setChronometerCountDown(false)
-                        .setShowWhen(false)
                         .setSmallIcon(R.drawable.ic_notification_icon)
                         .setLargeIcon((android.graphics.drawable.Icon) null)
                         .build();

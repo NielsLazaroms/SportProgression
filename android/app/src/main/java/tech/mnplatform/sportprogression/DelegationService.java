@@ -76,13 +76,8 @@ public class DelegationService extends
                     .setStyle(new Notification.DecoratedCustomViewStyle())
                     .setCustomContentView(countdownView(when))
                     .setCustomBigContentView(countdownView(when))
-                    // Also Android's own countdown to the end time: Samsung (One UI 8)
-                    // puts a running timer in a status bar chip and showed it empty
-                    // (a white bar) with only the countdown in the custom view.
-                    .setWhen(when)
-                    .setShowWhen(true)
-                    .setUsesChronometer(true)
-                    .setChronometerCountDown(true)
+                    // The big countdown says it all: no second one in the header.
+                    .setShowWhen(false)
                     .build();
         } catch (RuntimeException e) {
             // Could not rebuild it: show the notification as the site sent it.
