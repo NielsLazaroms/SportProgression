@@ -263,7 +263,13 @@ export class ProfilePage implements OnInit {
 
   readonly restChoices = REST_TIMER_CHOICES;
   readonly restTimer = this.auth.restTimer;
-  private readonly rest = inject(RestTimerService);
+  readonly rest = inject(RestTimerService);
+  /** After "Send test": sent, or it could not be shown. */
+  readonly restTest = signal<'idle' | 'sent' | 'failed'>('idle');
+
+  async sendRestTest(): Promise<void> {
+    this.restTest.set((await this.rest.testNotification()) ? 'sent' : 'failed');
+  }
 
   /** "1:30", "3:00": a rest length as minutes and seconds. */
   restLabel(seconds: number): string {

@@ -41,6 +41,7 @@ import {
   LucideStickyNote,
   LucideTarget,
   LucideTimer,
+  LucideBell,
   LucideTrophy,
   LucideZap,
   LucideMonitor,
@@ -111,6 +112,7 @@ import {
     LucideStickyNote,
     LucideTarget,
     LucideTimer,
+    LucideBell,
     LucideTrophy,
     LucideZap,
   ],
@@ -157,6 +159,7 @@ import {
       @case ('sticky-note') { <svg lucideStickyNote [style.width.px]="size()" [style.height.px]="size()"></svg> }
       @case ('target') { <svg lucideTarget [style.width.px]="size()" [style.height.px]="size()"></svg> }
       @case ('timer') { <svg lucideTimer [style.width.px]="size()" [style.height.px]="size()"></svg> }
+      @case ('bell') { <svg lucideBell [style.width.px]="size()" [style.height.px]="size()"></svg> }
       @case ('trophy') { <svg lucideTrophy [style.width.px]="size()" [style.height.px]="size()"></svg> }
       @case ('monitor') { <svg lucideMonitor [style.width.px]="size()" [style.height.px]="size()"></svg> }
       @case ('moon') { <svg lucideMoon [style.width.px]="size()" [style.height.px]="size()"></svg> }

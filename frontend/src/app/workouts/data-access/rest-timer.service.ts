@@ -26,6 +26,11 @@ const NOTIFY_TAG = 'rest-timer';
 /** Only buzz and beep when rest ended just now, not when the app is opened much later. */
 const ALERT_LATE_MS = 2000;
 
+/** What the browser says about notifications for this site right now. */
+function currentPermission(): NotificationPermission | 'unsupported' {
+  return typeof Notification === 'undefined' ? 'unsupported' : Notification.permission;
+}
+
 interface SavedRest {
   endsAt: number;
   total: number;
@@ -67,7 +72,9 @@ export class RestTimerService {
   constructor() {
     this.restore();
     // Timers in a hidden tab are slowed down: catch up the moment it is back.
+    // Back from Android's settings: the notification switch may have changed.
     document.addEventListener('visibilitychange', () => {
+      this.notifyPermission.set(currentPermission());
       if (this.state() === 'running') this.onTick();
     });
     // Signed out, or the timer turned off in Settings: no rest left running.
@@ -124,9 +131,56 @@ export class RestTimerService {
     } catch {
       /* no storage: asking anyway is fine */
     }
-    void Notification.requestPermission().then((p) => {
-      if (p === 'granted' && this.state() === 'running') void this.notifyRunning();
-    });
+    void this.requestPermission();
+  }
+
+  /** Whether the phone may show the rest notification; checked again on every call. */
+  readonly notifyPermission = signal<NotificationPermission | 'unsupported'>(currentPermission());
+
+  /** The "Turn on" button in Settings: asks again, also after an earlier no or reset. */
+  enableNotifications(): void {
+    if (typeof Notification === 'undefined') return;
+    void this.requestPermission();
+  }
+
+  /**
+   * The "Send test" button in Settings: a short rest notification right now,
+   * so you can see on the phone whether (and how) it shows up.
+   */
+  async testNotification(): Promise<boolean> {
+    this.notifyPermission.set(currentPermission());
+    const reg = await this.registration();
+    if (!reg) return false;
+    const end = Date.now() + 20_000;
+    const until = this.formatTime(end);
+    try {
+      await reg.showNotification(this.lang.t('rest.notify.title', { time: until }), {
+        tag: `${NOTIFY_TAG}-test`,
+        silent: true,
+        icon: '/icon-512.png',
+        badge: '/icon-512.png',
+        body: this.lang.t('rest.notify.testBody'),
+        data: { url: '/profile' },
+        timestamp: end,
+      } as NotificationOptions);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private async requestPermission(): Promise<void> {
+    try {
+      await Notification.requestPermission();
+    } catch {
+      /* asking failed: the state below says how it stands */
+    }
+    this.notifyPermission.set(currentPermission());
+    if (this.notifyPermission() === 'granted' && this.state() === 'running') void this.notifyRunning();
+  }
+
+  private formatTime(ms: number): string {
+    return new Date(ms).toLocaleTimeString(this.lang.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   }
 
   private run(): void {
@@ -237,7 +291,7 @@ export class RestTimerService {
     const reg = await this.registration();
     // Something changed while the worker got ready (skipped, +30 s): that call wins.
     if (!reg || this.endsAt() !== end || this.state() !== 'running') return;
-    const until = new Date(end).toLocaleTimeString(this.lang.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const until = this.formatTime(end);
     await this.show(reg, this.lang.t('rest.notify.title', { time: until }), {
       body: this.lang.t('rest.notify.body'),
       timestamp: end,
