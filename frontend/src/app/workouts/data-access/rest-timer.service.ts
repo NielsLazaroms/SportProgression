@@ -157,7 +157,7 @@ export class RestTimerService {
         tag: `${NOTIFY_TAG}-test`,
         silent: true,
         icon: '/icon-512.png',
-        badge: '/icon-512.png',
+        badge: '/badge-96.png',
         body: this.lang.t('rest.notify.testBody'),
         data: { url: '/profile' },
         timestamp: end,
@@ -307,7 +307,7 @@ export class RestTimerService {
         tag: NOTIFY_TAG,
         silent: true,
         icon: '/icon-512.png',
-        badge: '/icon-512.png',
+        badge: '/badge-96.png',
         data: { url: this.url() },
         ...extra,
       } as NotificationOptions);
