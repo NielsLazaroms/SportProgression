@@ -16,14 +16,20 @@
         android:textSize="28sp"
         android:textStyle="bold" />
 
+    <!-- Always one line: shrinks from 15sp down to 11sp to fit narrow phones
+         (Android 8 and newer), older ones cut it off with "...". -->
     <TextView
         android:id="@+id/rest_done"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:maxLines="2"
+        android:autoSizeMaxTextSize="15sp"
+        android:autoSizeMinTextSize="11sp"
+        android:autoSizeTextType="uniform"
+        android:ellipsize="end"
+        android:maxLines="1"
         android:text="@string/rest_done"
         android:textAppearance="@android:style/TextAppearance.Material.Notification.Title"
-        android:textSize="16sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         android:visibility="gone" />
 </LinearLayout>
