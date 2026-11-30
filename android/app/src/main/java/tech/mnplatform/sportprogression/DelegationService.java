@@ -29,11 +29,26 @@ public class DelegationService extends
     public boolean onNotifyNotificationWithChannel(
             String platformTag, int platformId, Notification notification, String channelName) {
         boolean shown = super.onNotifyNotificationWithChannel(
-                platformTag, platformId, withCountdown(notification), channelName);
+                platformTag, platformId, withLogo(withCountdown(notification)), channelName);
         if (shown && notification.when > System.currentTimeMillis() + 1000) {
             RestOverReceiver.schedule(this, platformTag, platformId, notification.when);
         }
         return shown;
+    }
+
+    /**
+     * The Iron Pulse logo as small icon (status bar, notification header).
+     * Chrome cannot turn the vector icon into its bitmap and the site's badge
+     * may not reach the app, which left a white square there.
+     */
+    private Notification withLogo(Notification notification) {
+        try {
+            return Notification.Builder.recoverBuilder(this, notification)
+                    .setSmallIcon(R.drawable.ic_notification_icon)
+                    .build();
+        } catch (RuntimeException e) {
+            return notification;
+        }
     }
 
     /**
