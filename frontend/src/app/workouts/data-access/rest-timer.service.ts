@@ -15,8 +15,12 @@ export const EXTRA_S = 30;
 
 /** Where a running rest is kept, so closing or reloading the app does not lose it. */
 const STORAGE_KEY = 'ironpulse.rest';
-/** Set once notifications were asked for, so the question is never repeated. */
-const ASKED_KEY = 'ironpulse.rest.notifyAsked';
+/**
+ * Set once notifications were asked for, so the question is never repeated.
+ * "2": since the Android app shows notifications as Iron Pulse, Android asks
+ * on its behalf, so everyone who was asked in Chrome before is asked once more.
+ */
+const ASKED_KEY = 'ironpulse.rest.notifyAsked2';
 /** One notification for the rest: a new set or +30 s replaces it instead of stacking. */
 const NOTIFY_TAG = 'rest-timer';
 /** Only buzz and beep when rest ended just now, not when the app is opened much later. */

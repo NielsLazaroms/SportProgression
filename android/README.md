@@ -39,6 +39,14 @@ The signed APK lands in `android/dist/iron-pulse-1.0.<n>.apk`. Put it on the
 phone and open it (allow "install unknown apps" for the file manager or
 browser once).
 
+## Notifications
+
+The rest timer's notification shows as Iron Pulse (own icon, own entry in
+Android's notification settings), not under Chrome: `DelegationService` in
+`app/src/main/java` takes the site's notifications over from Chrome, with
+`res/drawable/ic_notification_icon.xml` as the small icon. On Android 13 and
+newer the app asks "Allow notifications?" the first time the site asks.
+
 ## The release key
 
 The first build makes `android/release.jks` and `android/keystore.properties`
