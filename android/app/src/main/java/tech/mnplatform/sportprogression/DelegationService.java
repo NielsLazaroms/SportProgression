@@ -33,20 +33,19 @@ public class DelegationService extends
     /**
      * Only the running rest has an end time in the future; "Rest over" and
      * others stay as they are. The rest gets a big countdown as its content
-     * (the site's "2:00 rest" text cannot tick), with the site's title
-     * ("Rest until 18:06") next to it.
+     * (the site's "2:00 rest" text cannot tick). The site's title ("Rest
+     * until 18:06") is left out: the countdown says it all.
      */
     private Notification withCountdown(Notification notification) {
         long when = notification.when;
         if (when <= System.currentTimeMillis() + 1000) return notification;
-        CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
         try {
             // One view per place: Android may lay out the small and the
             // expanded notification separately.
             return Notification.Builder.recoverBuilder(this, notification)
                     .setStyle(new Notification.DecoratedCustomViewStyle())
-                    .setCustomContentView(countdownView(when, title))
-                    .setCustomBigContentView(countdownView(when, title))
+                    .setCustomContentView(countdownView(when))
+                    .setCustomBigContentView(countdownView(when))
                     // The big countdown says it all: no second one in the header.
                     .setShowWhen(false)
                     .build();
@@ -56,13 +55,12 @@ public class DelegationService extends
         }
     }
 
-    private RemoteViews countdownView(long when, CharSequence title) {
+    private RemoteViews countdownView(long when) {
         // Chronometer counts on the uptime clock, not on the wall clock.
         long base = SystemClock.elapsedRealtime() + (when - System.currentTimeMillis());
         RemoteViews view = new RemoteViews(getPackageName(), R.layout.notification_rest);
         view.setChronometer(R.id.rest_countdown, base, null, true);
         view.setChronometerCountDown(R.id.rest_countdown, true);
-        view.setTextViewText(R.id.rest_title, title != null ? title : "");
         return view;
     }
 }
