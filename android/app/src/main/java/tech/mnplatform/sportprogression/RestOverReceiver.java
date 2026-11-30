@@ -65,6 +65,7 @@ public class RestOverReceiver extends BroadcastReceiver {
                         .setCustomBigContentView(view)
                         .setWhen(System.currentTimeMillis())
                         .setSmallIcon(R.drawable.ic_notification_icon)
+                        .setLargeIcon((android.graphics.drawable.Icon) null)
                         .build();
                 manager.notify(tag, id, done);
             } catch (RuntimeException e) {

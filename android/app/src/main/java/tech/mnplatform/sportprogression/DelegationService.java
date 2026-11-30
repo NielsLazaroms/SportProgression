@@ -49,6 +49,9 @@ public class DelegationService extends
         try {
             return Notification.Builder.recoverBuilder(this, notification)
                     .setSmallIcon(R.drawable.ic_notification_icon)
+                    // Samsung already shows the logo big on the left; the site's
+                    // icon would add a dark square on the right.
+                    .setLargeIcon((android.graphics.drawable.Icon) null)
                     .build();
         } catch (RuntimeException e) {
             return notification;
@@ -67,6 +70,9 @@ public class DelegationService extends
             // expanded notification separately.
             return Notification.Builder.recoverBuilder(this, notification)
                     .setSmallIcon(R.drawable.ic_notification_icon)
+                    // Samsung already shows the logo big on the left; the site's
+                    // icon would add a dark square on the right.
+                    .setLargeIcon((android.graphics.drawable.Icon) null)
                     .setStyle(new Notification.DecoratedCustomViewStyle())
                     .setCustomContentView(countdownView(when))
                     .setCustomBigContentView(countdownView(when))
