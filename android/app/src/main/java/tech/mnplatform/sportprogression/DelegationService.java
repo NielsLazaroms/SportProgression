@@ -13,7 +13,9 @@ import android.widget.RemoteViews;
  * site gives the running rest notification its end time as timestamp
  * ("when"), and a "when" in the future turns into a big live countdown
  * (layout/notification_rest.xml). Android ticks it, also with the app closed
- * or the phone locked.
+ * or the phone locked. At the end time RestOverReceiver swaps the countdown
+ * for "Rest over, next set!", so it never runs below zero while the site is
+ * still asleep in the background.
  */
 public class DelegationService extends
         com.google.androidbrowserhelper.trusted.DelegationService {
@@ -26,8 +28,12 @@ public class DelegationService extends
     @Override
     public boolean onNotifyNotificationWithChannel(
             String platformTag, int platformId, Notification notification, String channelName) {
-        return super.onNotifyNotificationWithChannel(
+        boolean shown = super.onNotifyNotificationWithChannel(
                 platformTag, platformId, withCountdown(notification), channelName);
+        if (shown && notification.when > System.currentTimeMillis() + 1000) {
+            RestOverReceiver.schedule(this, platformTag, platformId, notification.when);
+        }
+        return shown;
     }
 
     /**

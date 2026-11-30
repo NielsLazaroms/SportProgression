@@ -3,6 +3,12 @@
 
     <!-- Android 13 and newer: the rest timer may only show a notification after the user allows it. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Ends the rest countdown at exactly zero (RestOverReceiver). USE_EXACT_ALARM is
+         granted to timer apps on Android 13 and newer; older ones use SCHEDULE_EXACT_ALARM. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
 
     <application
         android:allowBackup="true"
@@ -83,6 +89,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+
+        <!-- Turns the rest countdown into "Rest over" at its end. -->
+        <receiver
+            android:name=".RestOverReceiver"
+            android:exported="false" />
 
         <!-- Shows Android's "Allow notifications?" question when the site asks for it. -->
         <activity android:name="com.google.androidbrowserhelper.trusted.NotificationPermissionRequestActivity" />

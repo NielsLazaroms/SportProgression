@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Iron Pulse</string>
+    <!-- Replaces the rest countdown at zero; the same text as the site's "Rest over". -->
+    <string name="rest_done">Rest over, next set!</string>
     <string name="host" translatable="false">sportprogression.mn-platform.nl</string>
     <string name="launch_url" translatable="false">https://sportprogression.mn-platform.nl/</string>
     <string name="file_provider_authority" translatable="false">tech.mnplatform.sportprogression.fileprovider</string>
