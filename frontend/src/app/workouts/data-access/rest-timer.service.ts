@@ -152,9 +152,8 @@ export class RestTimerService {
     const reg = await this.registration();
     if (!reg) return false;
     const end = Date.now() + 20_000;
-    const until = this.formatTime(end);
     try {
-      await reg.showNotification(this.lang.t('rest.notify.title', { time: until }), {
+      await reg.showNotification(this.lang.t('rest.label'), {
         tag: `${NOTIFY_TAG}-test`,
         silent: true,
         icon: '/icon-512.png',
@@ -177,10 +176,6 @@ export class RestTimerService {
     }
     this.notifyPermission.set(currentPermission());
     if (this.notifyPermission() === 'granted' && this.state() === 'running') void this.notifyRunning();
-  }
-
-  private formatTime(ms: number): string {
-    return new Date(ms).toLocaleTimeString(this.lang.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   }
 
   private run(): void {
@@ -291,8 +286,7 @@ export class RestTimerService {
     const reg = await this.registration();
     // Something changed while the worker got ready (skipped, +30 s): that call wins.
     if (!reg || this.endsAt() !== end || this.state() !== 'running') return;
-    const until = this.formatTime(end);
-    await this.show(reg, this.lang.t('rest.notify.title', { time: until }), {
+    await this.show(reg, this.lang.t('rest.label'), {
       body: this.lang.t('rest.notify.body'),
       timestamp: end,
     });

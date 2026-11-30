@@ -343,7 +343,6 @@
   "rest.aria.skip": "Rust overslaan",
   "rest.aria.close": "Sluiten",
   "rest.aria.open": "Rusttimer, ga naar de training",
-  "rest.notify.title": "Rust tot {{time}}",
   "rest.notify.body": "Tik om terug te gaan naar je training.",
   "rest.notify.doneBody": "Tik om je volgende set te loggen.",
   "rest.notify.testBody": "Dit is een test. Zo zie je je rust.",

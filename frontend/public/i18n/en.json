@@ -343,7 +343,6 @@
   "rest.aria.skip": "Skip the rest",
   "rest.aria.close": "Close",
   "rest.aria.open": "Rest timer, go to the workout",
-  "rest.notify.title": "Rest until {{time}}",
   "rest.notify.body": "Tap to go back to your workout.",
   "rest.notify.doneBody": "Tap to log your next set.",
   "rest.notify.testBody": "This is a test. Your rest shows like this.",
