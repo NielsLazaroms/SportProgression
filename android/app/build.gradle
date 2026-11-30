@@ -1,4 +1,4 @@
-// A Trusted Web Activity: the app opens https://sportprogression.mn-platform.tech
+// A Trusted Web Activity: the app opens https://sportprogression.mn-platform.nl
 // in Chrome, full screen. Every deploy of the site is live in the app at once;
 // a new APK is only needed when something in this folder changes.
 plugins {

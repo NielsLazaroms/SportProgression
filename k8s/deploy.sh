@@ -38,4 +38,4 @@ echo "== applying"
 ssh "$HOST" kubectl -n "$NS" apply -f - < k8s/secret.yaml
 kubectl kustomize k8s/ | sed "s/:COMMIT\$/:$TAG/" | ssh "$HOST" kubectl apply -f -
 ssh "$HOST" "kubectl -n $NS rollout status deploy/backend --timeout=300s && kubectl -n $NS rollout status deploy/frontend --timeout=120s"
-echo "== deployed $TAG to https://sportprogression.mn-platform.tech"
+echo "== deployed $TAG to https://sportprogression.mn-platform.nl"

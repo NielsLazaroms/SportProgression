@@ -52,4 +52,4 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           kubectl kustomize k8s/ | sed "s/:COMMIT\$/:$TAG/" \
             | ssh -T -i ~/.ssh/deploy -o IdentitiesOnly=yes "$DEPLOY_HOST"
-          echo "Deployed $TAG to https://sportprogression.mn-platform.tech" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed $TAG to https://sportprogression.mn-platform.nl" >> "$GITHUB_STEP_SUMMARY"

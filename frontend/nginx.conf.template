@@ -54,3 +54,22 @@ server {
         try_files $uri $uri/ /index.html;
     }
 }
+
+# The old address (the app moved from mn-platform.tech to mn-platform.nl):
+# send every request to the same path on the new host. assetlinks.json stays
+# served here so Android installs that still open the old host keep working.
+server {
+    listen 8080;
+    server_name sportprogression.mn-platform.tech;
+    root /usr/share/nginx/html;
+    server_tokens off;
+
+    location = /.well-known/assetlinks.json {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location / {
+        return 301 https://sportprogression.mn-platform.nl$request_uri;
+    }
+}

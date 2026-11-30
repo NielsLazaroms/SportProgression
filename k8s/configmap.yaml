@@ -20,9 +20,9 @@ data:
   DB_MIGRATIONS_RUN: "true"
 
   # Public address of the app, exactly as people type it (no trailing slash).
-  FRONTEND_URL: https://sportprogression.mn-platform.tech
+  FRONTEND_URL: https://sportprogression.mn-platform.nl
   # Must also be listed under "Authorised redirect URIs" in Google Cloud.
-  GOOGLE_CALLBACK_URL: https://sportprogression.mn-platform.tech/api/auth/google/callback
+  GOOGLE_CALLBACK_URL: https://sportprogression.mn-platform.nl/api/auth/google/callback
 
   JWT_EXPIRES_IN: 15m
   JWT_REFRESH_EXPIRES_IN: 7d

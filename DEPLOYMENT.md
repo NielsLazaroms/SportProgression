@@ -2,7 +2,8 @@
 
 The app runs on the shared platform VM (k3s, one shared PostgreSQL; see
 [platform-manager](https://github.com/Mxndarijn/platform-manager)) at
-**https://sportprogression.mn-platform.tech**.
+**https://sportprogression.mn-platform.nl**. The old address,
+sportprogression.mn-platform.tech, redirects there (frontend nginx).
 
 | Image | What it does | Port |
 | --- | --- | --- |
@@ -23,7 +24,7 @@ Made once with platform-manager (`apps/sportprogression/`, the steps of
 - the Secret `database` (`PGUSER`, `PGPASSWORD`, `DATABASE_URL`, ...). The
   backend reads `DB_USER` and `DB_PASS` from it (`k8s/backend.yaml`);
 - cert-manager with the `letsencrypt` ClusterIssuer, and the DNS record
-  `*.mn-platform.tech` pointing at the VM.
+  `*.mn-platform.nl` (and the old `*.mn-platform.tech`) pointing at the VM.
 
 ## What this repository brings
 
@@ -87,7 +88,7 @@ changes) and named like the registry images, imported into k3s with
 `k3s ctr images import`, and used with `imagePullPolicy: IfNotPresent`, so k3s
 does not pull them. The script also applies `k8s/secret.yaml`.
 
-Google sign-in needs `https://sportprogression.mn-platform.tech/api/auth/google/callback`
+Google sign-in needs `https://sportprogression.mn-platform.nl/api/auth/google/callback`
 under "Authorised redirect URIs" of the OAuth client in Google Cloud.
 
 **Replicas.** Keep the backend at one replica: migrations run on startup

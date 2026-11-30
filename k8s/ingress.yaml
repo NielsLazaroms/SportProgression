@@ -1,6 +1,12 @@
 # Sends all traffic for the host to the frontend; nginx in that container
 # forwards /api/ to the backend, so no rewrite rules are needed here.
 #
+# The app moved from mn-platform.tech to mn-platform.nl. The old host stays
+# here (with its certificate) so the frontend nginx can answer it with a
+# permanent redirect to the new one (frontend/nginx.conf.template).
+#
+# CI may only read the Ingress: apply changes here with ./k8s/deploy.sh.
+#
 # HTTPS is required: in production the session cookies are marked Secure and
 # browsers drop them on plain http, so signing in would silently fail.
 apiVersion: networking.k8s.io/v1
@@ -15,11 +21,14 @@ spec:
   ingressClassName: traefik
   tls:
     - hosts:
+        - sportprogression.mn-platform.nl
+      secretName: sportprogression-nl-tls
+    - hosts:
         - sportprogression.mn-platform.tech
       secretName: sportprogression-tls
   rules:
-    - host: sportprogression.mn-platform.tech
-      http:
+    - host: sportprogression.mn-platform.nl
+      http: &frontend
         paths:
           - path: /
             pathType: Prefix
@@ -28,3 +37,6 @@ spec:
                 name: frontend
                 port:
                   name: http
+    # Old address: nginx redirects it to the new one.
+    - host: sportprogression.mn-platform.tech
+      http: *frontend

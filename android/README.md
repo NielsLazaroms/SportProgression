@@ -1,7 +1,7 @@
 # Android app
 
 The APK is a Trusted Web Activity (TWA): it opens
-https://sportprogression.mn-platform.tech in Chrome, full screen, with the
+https://sportprogression.mn-platform.nl in Chrome, full screen, with the
 app's own icon, splash and colours. It is the live site, so:
 
 - every deploy of the site is in the app at once; build a new APK only when
@@ -63,7 +63,7 @@ when it is not in that file. The file reaches the site with a normal deploy
 (`./k8s/deploy.sh`). Check it with
 
 ```bash
-curl https://sportprogression.mn-platform.tech/.well-known/assetlinks.json
+curl https://sportprogression.mn-platform.nl/.well-known/assetlinks.json
 ```
 
 Without it the app still works, with a URL bar at the top.
