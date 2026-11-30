@@ -239,7 +239,7 @@ export class RestTimerService {
     if (!reg || this.endsAt() !== end || this.state() !== 'running') return;
     const until = new Date(end).toLocaleTimeString(this.lang.locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     await this.show(reg, this.lang.t('rest.notify.title', { time: until }), {
-      body: this.lang.t('rest.notify.body', { n: formatClock(this.total()) }),
+      body: this.lang.t('rest.notify.body'),
       timestamp: end,
     });
   }

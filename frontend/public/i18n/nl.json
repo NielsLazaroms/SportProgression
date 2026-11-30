@@ -335,7 +335,7 @@
   "rest.aria.close": "Sluiten",
   "rest.aria.open": "Rusttimer, ga naar de training",
   "rest.notify.title": "Rust tot {{time}}",
-  "rest.notify.body": "{{n}} rust. Tik om terug te gaan naar je training.",
+  "rest.notify.body": "Tik om terug te gaan naar je training.",
   "rest.notify.doneBody": "Tik om je volgende set te loggen.",
   "profile.theme.system": "Systeem",
   "profile.theme.light": "Licht",

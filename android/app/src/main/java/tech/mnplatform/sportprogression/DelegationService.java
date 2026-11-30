@@ -39,18 +39,14 @@ public class DelegationService extends
     private Notification withCountdown(Notification notification) {
         long when = notification.when;
         if (when <= System.currentTimeMillis() + 1000) return notification;
+        CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
         try {
-            // Chronometer counts on the uptime clock, not on the wall clock.
-            long base = SystemClock.elapsedRealtime() + (when - System.currentTimeMillis());
-            RemoteViews content = new RemoteViews(getPackageName(), R.layout.notification_rest);
-            content.setChronometer(R.id.rest_countdown, base, null, true);
-            content.setChronometerCountDown(R.id.rest_countdown, true);
-            CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
-            content.setTextViewText(R.id.rest_title, title != null ? title : "");
+            // One view per place: Android may lay out the small and the
+            // expanded notification separately.
             return Notification.Builder.recoverBuilder(this, notification)
                     .setStyle(new Notification.DecoratedCustomViewStyle())
-                    .setCustomContentView(content)
-                    .setCustomBigContentView(content)
+                    .setCustomContentView(countdownView(when, title))
+                    .setCustomBigContentView(countdownView(when, title))
                     // The big countdown says it all: no second one in the header.
                     .setShowWhen(false)
                     .build();
@@ -58,5 +54,15 @@ public class DelegationService extends
             // Could not rebuild it: show the notification as the site sent it.
             return notification;
         }
+    }
+
+    private RemoteViews countdownView(long when, CharSequence title) {
+        // Chronometer counts on the uptime clock, not on the wall clock.
+        long base = SystemClock.elapsedRealtime() + (when - System.currentTimeMillis());
+        RemoteViews view = new RemoteViews(getPackageName(), R.layout.notification_rest);
+        view.setChronometer(R.id.rest_countdown, base, null, true);
+        view.setChronometerCountDown(R.id.rest_countdown, true);
+        view.setTextViewText(R.id.rest_title, title != null ? title : "");
+        return view;
     }
 }
