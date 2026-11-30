@@ -12,7 +12,7 @@ import {
 } from 'mn-angular-lib';
 import { AppIcon } from '../../../shared/app-icon';
 import { AppHeader } from '../../../layout/app-header';
-import { formatClock } from '../../../workouts/components/rest-timer';
+import { RestTimerService, formatClock } from '../../../workouts/data-access/rest-timer.service';
 import { AuthService, REST_TIMER_CHOICES, WEIGHT_STEPS, WEIGHT_STEP_MAX, WEIGHT_STEP_MIN } from '../../../auth/data-access/auth.service';
 import { FormsModule } from '@angular/forms';
 import { DecimalInput } from '../../../workouts/components/decimal-input';
@@ -263,6 +263,7 @@ export class ProfilePage implements OnInit {
 
   readonly restChoices = REST_TIMER_CHOICES;
   readonly restTimer = this.auth.restTimer;
+  private readonly rest = inject(RestTimerService);
 
   /** "1:30", "3:00": a rest length as minutes and seconds. */
   restLabel(seconds: number): string {
@@ -271,6 +272,8 @@ export class ProfilePage implements OnInit {
 
   setRestTimer(seconds: number): void {
     if (this.restTimer() === seconds) return;
+    // A tap: the one moment a phone lets the app ask to show the rest in a notification.
+    if (seconds > 0) this.rest.askForNotifications();
     this.auth.setRestTimer(seconds).subscribe({
       error: (err: unknown) =>
         this.alerts.error(this.lang.t('profile.restTimer.err'), this.lang.t(errorHintKey(err))),

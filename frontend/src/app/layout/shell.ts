@@ -3,6 +3,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { MnTranslatePipe } from 'mn-angular-lib';
 import { AppIcon } from '../shared/app-icon';
 import { AppLogo } from '../shared/app-logo';
+import { RestTimer } from '../workouts/components/rest-timer';
 
 interface Tab {
   path: string;
@@ -21,10 +22,13 @@ interface Tab {
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, AppIcon, AppLogo, MnTranslatePipe],
+  imports: [RouterOutlet, RouterLink, AppIcon, AppLogo, MnTranslatePipe, RestTimer],
   template: `
     <div class="min-h-dvh bg-surface text-on-surface lg:pl-60">
       <router-outlet />
+
+      <!-- Rest countdown (when on in Settings): on every tab, above the tab bar -->
+      <app-rest-timer />
 
       <!-- Phones and tablets: a floating tab bar, clear of the screen edges -->
       <nav

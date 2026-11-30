@@ -8,7 +8,6 @@ import {
   effect,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { Location } from '@angular/common';
@@ -32,7 +31,7 @@ import {
 } from 'mn-angular-lib';
 import { AuthService } from '../../../auth/data-access/auth.service';
 import { DecimalInput } from '../../components/decimal-input';
-import { RestTimer } from '../../components/rest-timer';
+import { RestTimerService } from '../../data-access/rest-timer.service';
 import { AnalysisSheet } from '../../../analysis/analysis-sheet';
 import { AnalysisService } from '../../../analysis/analysis.service';
 import { AppIcon } from '../../../shared/app-icon';
@@ -179,7 +178,6 @@ const letterAt = (i: number) => String.fromCharCode(65 + (i % 26));
     MnTranslatePipe,
     AnalysisSheet,
     DecimalInput,
-    RestTimer,
   ],
   templateUrl: './workout-detail-page.html',
   host: { '(document:keydown.escape)': 'onEscape()' },
@@ -207,7 +205,7 @@ export class WorkoutDetailPage implements OnInit, OnDestroy {
   readonly weightStep = this.auth.weightStep;
   /** Rest after a logged set, in seconds; 0 while the rest timer is off in Settings. */
   readonly restSeconds = this.auth.restTimer;
-  private readonly restTimer = viewChild(RestTimer);
+  private readonly restTimer = inject(RestTimerService);
 
   private workoutId = '';
   private readonly previousTitle = this.title.getTitle();
@@ -1556,7 +1554,7 @@ export class WorkoutDetailPage implements OnInit, OnDestroy {
     if (this.loggedTimer) clearTimeout(this.loggedTimer);
     this.loggedTimer = setTimeout(() => this.lastLogged.set(null), LOGGED_MS);
     // Rest timer (when on in Settings): every logged set starts a fresh countdown.
-    if (this.restSeconds() > 0) this.restTimer()?.start(this.restSeconds());
+    if (this.restSeconds() > 0) this.restTimer.start(this.restSeconds(), this.workoutId);
     if (!warmup && this.targetSets(ex) && this.showTargetHint()) {
       this.showTargetHint.set(false);
       try {
@@ -1752,6 +1750,8 @@ export class WorkoutDetailPage implements OnInit, OnDestroy {
         this.editingSetId.set(null);
         this.clearUndo();
         this.closeAddExercise();
+        // Done training: no rest left to count down.
+        this.restTimer.stop();
         this.clearStoredFocus();
         // Keep the tree we already have if the response comes without it.
         const current = this.workout();
