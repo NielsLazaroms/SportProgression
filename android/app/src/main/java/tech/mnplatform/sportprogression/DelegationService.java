@@ -1,6 +1,8 @@
 package tech.mnplatform.sportprogression;
 
 import android.app.Notification;
+import android.os.SystemClock;
+import android.widget.RemoteViews;
 
 /**
  * Lets Chrome hand the site's notifications (the rest timer) to the app, so
@@ -9,8 +11,9 @@ import android.app.Notification;
  *
  * A web notification cannot count down by itself, so the app does it: the
  * site gives the running rest notification its end time as timestamp
- * ("when"), and a "when" in the future turns into Android's own live
- * countdown. Android ticks it, also with the app closed or the phone locked.
+ * ("when"), and a "when" in the future turns into a big live countdown
+ * (layout/notification_rest.xml). Android ticks it, also with the app closed
+ * or the phone locked.
  */
 public class DelegationService extends
         com.google.androidbrowserhelper.trusted.DelegationService {
@@ -27,18 +30,32 @@ public class DelegationService extends
                 platformTag, platformId, withCountdown(notification), channelName);
     }
 
-    /** Only the running rest has an end time in the future; "Rest over" and others stay as they are. */
+    /**
+     * Only the running rest has an end time in the future; "Rest over" and
+     * others stay as they are. The rest gets a big countdown as its content
+     * (the site's "2:00 rest" text cannot tick), with the site's title
+     * ("Rest until 18:06") next to it.
+     */
     private Notification withCountdown(Notification notification) {
-        if (notification.when <= System.currentTimeMillis() + 1000) return notification;
+        long when = notification.when;
+        if (when <= System.currentTimeMillis() + 1000) return notification;
         try {
+            // Chronometer counts on the uptime clock, not on the wall clock.
+            long base = SystemClock.elapsedRealtime() + (when - System.currentTimeMillis());
+            RemoteViews content = new RemoteViews(getPackageName(), R.layout.notification_rest);
+            content.setChronometer(R.id.rest_countdown, base, null, true);
+            content.setChronometerCountDown(R.id.rest_countdown, true);
+            CharSequence title = notification.extras.getCharSequence(Notification.EXTRA_TITLE);
+            content.setTextViewText(R.id.rest_title, title != null ? title : "");
             return Notification.Builder.recoverBuilder(this, notification)
-                    .setWhen(notification.when)
-                    .setShowWhen(true)
-                    .setUsesChronometer(true)
-                    .setChronometerCountDown(true)
+                    .setStyle(new Notification.DecoratedCustomViewStyle())
+                    .setCustomContentView(content)
+                    .setCustomBigContentView(content)
+                    // The big countdown says it all: no second one in the header.
+                    .setShowWhen(false)
                     .build();
         } catch (RuntimeException e) {
-            // Could not rebuild it: show the notification with the end time instead.
+            // Could not rebuild it: show the notification as the site sent it.
             return notification;
         }
     }
