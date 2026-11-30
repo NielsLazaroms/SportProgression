@@ -23,7 +23,7 @@
         android:maxLines="2"
         android:text="@string/rest_done"
         android:textAppearance="@android:style/TextAppearance.Material.Notification.Title"
-        android:textSize="22sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:visibility="gone" />
 </LinearLayout>
