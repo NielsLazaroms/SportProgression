@@ -40,15 +40,14 @@ public class DelegationService extends
 
     /**
      * The Iron Pulse logo as small icon (status bar, notification header), for
-     * notifications without a countdown; withCountdown sets it itself. The icon
-     * is a PNG per density: Chrome gets it as a bitmap through
-     * BitmapFactory.decodeResource, which returns null for a vector drawable
-     * and left a white square there.
+     * notifications without a countdown; withCountdown sets it itself. The
+     * icon is a PNG per density, because Chrome also asks for it as a bitmap
+     * (BitmapFactory.decodeResource returns null for a vector drawable).
      */
     private Notification withLogo(Notification notification) {
         try {
             return Notification.Builder.recoverBuilder(this, notification)
-                    .setSmallIcon(R.drawable.ic_notification_icon)
+                    .setSmallIcon(logo(this))
                     // Samsung already shows the logo big on the left; the site's
                     // icon would add a dark square on the right.
                     .setLargeIcon((android.graphics.drawable.Icon) null)
@@ -69,7 +68,7 @@ public class DelegationService extends
             // One view per place: Android may lay out the small and the
             // expanded notification separately.
             return Notification.Builder.recoverBuilder(this, notification)
-                    .setSmallIcon(R.drawable.ic_notification_icon)
+                    .setSmallIcon(logo(this))
                     // Samsung already shows the logo big on the left; the site's
                     // icon would add a dark square on the right.
                     .setLargeIcon((android.graphics.drawable.Icon) null)
@@ -83,6 +82,17 @@ public class DelegationService extends
             // Could not rebuild it: show the notification as the site sent it.
             return withLogo(notification);
         }
+    }
+
+    /**
+     * The small icon, explicitly from this app. A builder recovered from
+     * Chrome's notification works in Chrome's name, so setSmallIcon(id) made
+     * an icon for that id in Chrome's package: some other image, which the
+     * status bar showed as a white bar.
+     */
+    static android.graphics.drawable.Icon logo(android.content.Context context) {
+        return android.graphics.drawable.Icon.createWithResource(
+                context.getPackageName(), R.drawable.ic_notification_icon);
     }
 
     private RemoteViews countdownView(long when) {
